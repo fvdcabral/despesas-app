@@ -347,18 +347,21 @@
     .hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
     .err { color: var(--bad); background: var(--bad-soft); padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; margin: 4px 0 12px; }
     .input {
-      display: block; width: 100%; height: 50px; min-height: 50px;
+      display: block; width: 100%; min-width: 0; height: auto; min-height: 50px;
       border-radius: 14px; border: 1.5px solid var(--line);
-      background: var(--surface-2); color: var(--text);
-      padding: 0 14px; font-size: 16px; outline: none;
+      background-color: var(--surface-2); color: var(--text);
+      padding: 13px 14px; font-size: 16px; line-height: 20px; outline: none;
       -webkit-appearance: none; appearance: none;
     }
-    .input:focus { border-color: var(--primary); background: var(--surface); }
+    .input:focus { border-color: var(--primary); background-color: var(--surface); }
     .input::placeholder { color: var(--faint); }
     input[type="date"].input, input[type="month"].input { text-align: left; }
+    input[type="date"].input::-webkit-date-and-time-value, input[type="month"].input::-webkit-date-and-time-value { text-align: left; min-height: 20px; margin: 0; }
+    .dupnote { display: flex; flex-direction: column; gap: 4px; background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+    .dupnote span { color: var(--muted); font-size: 13px; }
     .input::-webkit-date-and-time-value { text-align: left; }
     .select {
-      padding-right: 40px;
+      padding-right: 40px; text-overflow: ellipsis;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
       background-repeat: no-repeat; background-position: right 14px center;
     }
