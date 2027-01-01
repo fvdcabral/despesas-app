@@ -1,14 +1,13 @@
-const CACHE_NAME = "despesas-v22";
+const CACHE_NAME = "despesas-v23";
 const ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "https://unpkg.com/react@18/umd/react.production.min.js",
-  "https://unpkg.com/react-dom@18/umd/react-dom.production.min.js",
-  "https://unpkg.com/@babel/standalone/babel.min.js",
-  "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+  "/icons/apple-touch-icon.png",
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
 ];
 
 self.addEventListener("install", (e) => {
@@ -26,15 +25,15 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// HTML/navigation: network-first (para novos deploys chegarem sem depender de bump do SW).
-// Demais assets: cache-first (rápido e funciona offline).
+// HTML/navegação: rede primeiro (o app inteiro vive no index.html, então cada deploy chega sozinho).
+// Demais arquivos: cache primeiro (rápido e funciona offline).
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if(req.method !== "GET") return;
   const isDoc = req.mode === "navigate" || req.destination === "document";
   if(isDoc){
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, {cache:"no-cache"}).then((res) => {
         const clone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         return res;

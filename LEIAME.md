@@ -75,3 +75,18 @@ despesas-app/
 
 Se precisar atualizar o app, basta substituir o `index.html` no GitHub.
 O Netlify re-publica automaticamente em ~1 minuto.
+
+---
+
+## Desenvolvimento (v3)
+
+O `index.html` agora é **gerado**. O código-fonte fica em `src/app.jsx` (lógica + telas) e `src/template.html` (HTML + CSS).
+
+```
+npm i esbuild     # uma vez
+node build.cjs    # gera o index.html
+```
+
+O app inteiro fica embutido no `index.html` de propósito: o service worker busca o HTML na rede primeiro, então cada deploy chega ao celular sem depender de cache.
+
+Chaves do localStorage (não mudar, senão os dados somem): `exp-v2`, `inc-v2`, `acc-v2`, `pay-v2`, `cat-v1`, `pin-data`, `theme`, `hide-inc`.
